@@ -1,39 +1,36 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useMemo } from "react";
-
-// Avoid SSR/WebGL issues and only load on client
-const Spline = dynamic(() => import("@splinetool/react-spline"), {
-  ssr: false,
-  loading: () => (
-    <div className="flex h-full w-full items-center justify-center text-sm opacity-70">
-      Loading 3D scene...
-    </div>
-  ),
-});
+import Image from "next/image";
+import { useState } from "react";
 
 export default function SplineHero() {
-  // Provide your scene URL via env for safety: NEXT_PUBLIC_SPLINE_SCENE_URL
-  const envUrl = process.env.NEXT_PUBLIC_SPLINE_SCENE_URL;
-
-  const sceneUrl = useMemo(() => {
-    const url = (envUrl || "").trim();
-    const looksValid = url.startsWith("http") && url.endsWith(".splinecode");
-    return looksValid ? url : null;
-  }, [envUrl]);
+  const [zoomed, setZoomed] = useState(false);
 
   return (
-    <div className="relative h-[60vh] w-full overflow-hidden rounded-2xl border border-black/10 transition-transform transition-shadow duration-200 hover:shadow-lg motion-safe:hover:-translate-y-0.5">
-      {sceneUrl ? (
-        <Spline scene={sceneUrl} />
-      ) : (
-        <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-center text-sm text-[var(--secondary)]">
-          <p>Set NEXT_PUBLIC_SPLINE_SCENE_URL to your exported Spline .splinecode URL.</p>
-          <p className="opacity-80">Example: https://prod.spline.design/your-id/scene.splinecode</p>
+    <div className="relative mx-auto flex h-[390px] w-[390px] items-center justify-center overflow-hidden rounded-2xl border border-black/10 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800">
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_10%_0%,rgba(251,191,36,0.35),transparent_55%),radial-gradient(circle_at_90%_100%,rgba(59,130,246,0.35),transparent_55%)]" />
+
+      <div className="flex h-full w-full items-center justify-center">
+        <div
+          className="relative h-72 w-72 origin-center transform-gpu rounded-2xl bg-slate-900/40 p-[3px] shadow-[0_24px_80px_rgba(15,23,42,0.9)] transition-transform duration-500 ease-out"
+          onMouseEnter={() => setZoomed(true)}
+          onClick={() => setZoomed(false)}
+        >
+          <div className="relative h-full w-full overflow-hidden rounded-2xl bg-gradient-to-t from-slate-900/90 via-slate-900/60 to-transparent">
+            <Image
+              src="/profile.png"
+              alt="Profile photo"
+              fill
+              priority
+              sizes="288px"
+              className={`object-cover object-center transition-transform duration-700 ease-out ${
+                zoomed ? "scale-100 translate-y-0" : "scale-110 translate-y-2"
+              }`}
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-black/5 to-transparent" />
+          </div>
         </div>
-      )}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/80 via-background/30 to-transparent" />
+      </div>
     </div>
   );
 }
