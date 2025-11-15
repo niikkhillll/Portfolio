@@ -1,0 +1,85 @@
+@import "tailwindcss";
+@plugin "tailwindcss-animate";
+
+:root {
+  --primary: #0C2B4E;   /* deep navy */
+  --secondary: #1A3D64; /* mid navy */
+  --tertiary: #1D546C;  /* teal-navy */
+  --white: #FFFFFF;
+  --background: #F4F4F4; /* light gray */
+  --foreground: #000000; /* keep text black as requested */
+}
+
+/* Slow floating animation for gallery cards */
+@keyframes float-slow {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+  100% { transform: translateY(0); }
+}
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-tertiary: var(--tertiary);
+  --color-white: var(--white);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Floating water-like animation for subtle label motion */
+@keyframes float-water {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+  100% { transform: translateY(0); }
+}
+
+.animate-float-water {
+  animation: float-water 2.4s ease-in-out infinite;
+}
+
+/* Soft hero gradient using palette colors */
+.hero-gradient {
+  position: relative;
+}
+.hero-gradient::before {
+  content: "";
+  position: absolute;
+  inset: -10% -10% auto -10%;
+  height: 60%;
+  background: radial-gradient(1200px 400px at 20% 30%, rgba(26, 61, 100, 0.35), transparent 60%),
+              radial-gradient(800px 300px at 80% 20%, rgba(29, 84, 108, 0.28), transparent 60%);
+  filter: blur(12px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Print optimizations */
+@media print {
+  html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  /* Remove app chrome for clean PDF */
+  header, footer {
+    display: none !important;
+  }
+  /* Avoid breaking items awkwardly */
+  .break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  @page {
+    margin: 12mm;
+  }
+}
