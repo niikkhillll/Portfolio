@@ -20,71 +20,109 @@ export default function Home() {
     <div id="home" className="space-y-16 hero-gradient relative">
       {/* Hero */}
       <Reveal>
-        <section className="grid items-center gap-8 lg:grid-cols-2">
-          <div className="space-y-4">
-            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-              <AnimatedName fullName={profile.name} />
-            </h1>
-            <AnimatedTitle
-              className="text-lg text-[var(--secondary)]"
-              items={["Web Developer", "Data Analyst"]}
-            />
-            <p className="max-w-2xl text-[var(--secondary)]">
-              {profile.summary}
-            </p>
-            <div className="flex flex-wrap gap-3 text-sm">
-              <a href="#projects" className={cn(buttonVariants())}>
-                View Projects
-              </a>
-              <a href="#contact" className={cn(buttonVariants({ variant: "outline" }))}>
-                Contact Me
-              </a>
-              <span className="inline-flex items-center gap-0.5">
+        <section className="relative overflow-hidden rounded-3xl border border-black/5 bg-[radial-gradient(circle_at_20%_0%,rgba(251,191,36,0.12),transparent_55%),radial-gradient(circle_at_80%_20%,rgba(248,250,252,0.9),#fdf7f0)] px-6 py-12 shadow-[0_18px_60px_rgba(15,23,42,0.08)] lg:px-10">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_0%_100%,rgba(251,191,36,0.16),transparent_60%)]" />
+          <div className="relative grid items-center gap-10 lg:grid-cols-2">
+            {/* Left: content */}
+            <div className="space-y-6">
+              <div className="space-y-3">
+                <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
+                  <span className="bg-gradient-to-r from-amber-300 via-orange-300 to-rose-300 bg-clip-text text-transparent drop-shadow-[0_0_25px_rgba(251,191,36,0.5)]">
+                    Nikhil Kumar Singh
+                  </span>
+                </h1>
+                <p className="text-base font-medium text-amber-100/95">
+                  <span className="mr-1">I am</span>
+                  <AnimatedTitle
+                    className="inline-block text-base font-semibold text-amber-200"
+                    items={["Web Developer", "Data Analyst"]}
+                    intervalMs={2600}
+                  />
+                </p>
+              </div>
+
+              <div className="space-y-3 text-sm sm:text-base">
+                <p className="font-medium text-slate-100">
+                  I design and build fast, modern web experiences that feel smooth, responsive, and easy to use.
+                </p>
+                <p className="max-w-xl text-[var(--secondary)]">
+                  From front-end interfaces to data-driven insights, I work with Next.js, React, Python, and BI tools to turn ideas into reliable, production-ready applications.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 text-sm">
                 <a
-                  href={profile.linkedin}
-                  target="_blank"
+                  href="#projects"
                   className={cn(
-                    buttonVariants({ variant: "ghost" }),
-                    "group inline-flex items-center gap-2 overflow-hidden border-0 ring-0"
+                    buttonVariants(),
+                    "bg-amber-400/95 text-slate-950 shadow-md shadow-amber-400/40 transition-transform hover:scale-[1.03] hover:bg-amber-300"
                   )}
                 >
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 shadow-sm">
-                    <Image
-                      src="/linkedin.png"
-                      alt="LinkedIn"
-                      width={28}
-                      height={28}
-                      className="h-5 w-5 object-contain transition-transform duration-700 ease-in-out group-hover:-rotate-3"
-                    />
-                  </span>
-                  <span
-                    className="max-w-0 overflow-hidden text-sm opacity-0 transition-all duration-700 ease-in-out group-hover:max-w-[160px] group-hover:opacity-100 animate-float-water"
-                  >
-                    LinkedIn
-                  </span>
+                  View Projects
                 </a>
                 <a
-                  href={profile.github}
-                  target="_blank"
+                  href="#contact"
                   className={cn(
-                    buttonVariants({ variant: "ghost" }),
-                    "group inline-flex items-center gap-2 overflow-hidden border-0 ring-0"
+                    buttonVariants({ variant: "outline" }),
+                    "border-amber-400/70 bg-slate-950/40 text-amber-100 transition-transform hover:scale-[1.03] hover:bg-amber-400/10 hover:text-amber-50"
                   )}
                 >
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 shadow-sm">
-                    <IconGitHub className="h-5 w-5 text-slate-900 transition-transform duration-700 ease-in-out group-hover:-rotate-3" />
-                  </span>
-                  <span
-                    className="max-w-0 overflow-hidden text-sm opacity-0 transition-all duration-700 ease-in-out group-hover:max-w-[160px] group-hover:opacity-100 animate-float-water"
-                  >
-                    GitHub
-                  </span>
+                  Contact Me
                 </a>
-              </span>
-              <ResumeButtons />
+                <ResumeButtons />
+              </div>
+
+              <div className="flex flex-wrap items-center gap-4 text-sm">
+                <span className="inline-flex items-center gap-0.5">
+                  <a
+                    href={profile.linkedin}
+                    target="_blank"
+                    className={cn(
+                      buttonVariants({ variant: "ghost" }),
+                      "group inline-flex items-center gap-2 overflow-hidden border-0 ring-0"
+                    )}
+                  >
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 shadow-sm">
+                      <Image
+                        src="/linkedin.png"
+                        alt="LinkedIn"
+                        width={28}
+                        height={28}
+                        className="h-5 w-5 object-contain transition-transform duration-700 ease-in-out group-hover:-rotate-3"
+                      />
+                    </span>
+                    <span
+                      className="max-w-0 overflow-hidden text-sm opacity-0 transition-all duration-700 ease-in-out group-hover:max-w-[160px] group-hover:opacity-100 animate-float-water"
+                    >
+                      LinkedIn
+                    </span>
+                  </a>
+                  <a
+                    href={profile.github}
+                    target="_blank"
+                    className={cn(
+                      buttonVariants({ variant: "ghost" }),
+                      "group inline-flex items-center gap-2 overflow-hidden border-0 ring-0"
+                    )}
+                  >
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 shadow-sm">
+                      <IconGitHub className="h-5 w-5 text-slate-900 transition-transform duration-700 ease-in-out group-hover:-rotate-3" />
+                    </span>
+                    <span
+                      className="max-w-0 overflow-hidden text-sm opacity-0 transition-all duration-700 ease-in-out group-hover:max-w-[160px] group-hover:opacity-100 animate-float-water"
+                    >
+                      GitHub
+                    </span>
+                  </a>
+                </span>
+              </div>
+            </div>
+
+            {/* Right: profile photo card */}
+            <div className="flex items-center justify-center lg:justify-end">
+              <SplineHero />
             </div>
           </div>
-          <SplineHero />
         </section>
       </Reveal>
 

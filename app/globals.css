@@ -2,12 +2,12 @@
 @plugin "tailwindcss-animate";
 
 :root {
-  --primary: #0C2B4E;   /* deep navy */
-  --secondary: #1A3D64; /* mid navy */
-  --tertiary: #1D546C;  /* teal-navy */
+  --primary: #111827;   /* neutral dark gray */
+  --secondary: #6B7280; /* muted gray */
+  --tertiary: #F59E0B;  /* warm amber accent */
   --white: #FFFFFF;
-  --background: #F4F4F4; /* light gray */
-  --foreground: #000000; /* keep text black as requested */
+  --background: #FDF7F0; /* soft cream */
+  --foreground: #111827; /* primary text */
 }
 
 /* Slow floating animation for gallery cards */
@@ -34,7 +34,47 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Theme toggle (inspired by Uiverse.io, adapted to palette) */
+.theme-checkbox {
+  --toggle-size: 16px;
+  appearance: none;
+  width: 6.25em;
+  height: 3.125em;
+  background: linear-gradient(to right, #efefef 50%, #111827 50%) no-repeat;
+  background-size: 205%;
+  background-position: 0;
+  transition: 0.4s;
+  border-radius: 999px;
+  position: relative;
+  cursor: pointer;
+  font-size: var(--toggle-size);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.theme-checkbox::before {
+  content: "";
+  width: 2.25em;
+  height: 2.25em;
+  position: absolute;
+  top: 0.438em;
+  left: 0.438em;
+  background: linear-gradient(to right, #efefef 50%, #111827 50%) no-repeat;
+  background-size: 205%;
+  background-position: 100%;
+  border-radius: 50%;
+  transition: 0.4s;
+}
+
+.theme-checkbox:checked::before {
+  left: calc(100% - 2.25em - 0.438em);
+  background-position: 0;
+}
+
+.theme-checkbox:checked {
+  background-position: 100%;
 }
 
 /* Floating water-like animation for subtle label motion */
@@ -57,9 +97,9 @@ body {
   position: absolute;
   inset: -10% -10% auto -10%;
   height: 60%;
-  background: radial-gradient(1200px 400px at 20% 30%, rgba(26, 61, 100, 0.35), transparent 60%),
-              radial-gradient(800px 300px at 80% 20%, rgba(29, 84, 108, 0.28), transparent 60%);
-  filter: blur(12px);
+  background: radial-gradient(1200px 400px at 20% 30%, rgba(245, 158, 11, 0.16), transparent 60%),
+              radial-gradient(800px 300px at 80% 20%, rgba(251, 191, 36, 0.16), transparent 60%);
+  filter: blur(18px);
   pointer-events: none;
   z-index: 0;
 }

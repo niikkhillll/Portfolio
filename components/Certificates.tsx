@@ -22,9 +22,9 @@ function LogoWithFallback({ provider }: { provider: { name: string; sources: str
     <Image
       src={src}
       alt={`${provider.name} logo`}
-      width={20}
-      height={20}
-      className="h-5 w-5 opacity-90"
+      width={16}
+      height={16}
+      className="h-4 w-4 opacity-90"
       onError={() => setIdx((i) => i + 1)}
     />
   );
